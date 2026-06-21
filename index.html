@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gloyal – The Loyalty Network for Local Economies</title>
+    <meta name="description" content="Earn rewards automatically. Spend them anywhere. Help local businesses grow." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #07090C;
+            color: #F5F7FA;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E1218;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ECE7C;
+            border-radius: 12px;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(14, 206, 124, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-primary {
+            background: #0ECE7C;
+            color: #07090C;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+        }
+        .btn-primary:hover {
+            transform: scale(0.97);
+            box-shadow: 0 0 30px rgba(14, 206, 124, 0.25);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #F5F7FA;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0ECE7C 0%, #6EE7B7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+            color: #F5F7FA;
+        }
+        .nav-link.active {
+            color: #0ECE7C;
+            border-bottom-color: #0ECE7C;
+        }
+
+        .mobile-nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 14px 20px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: block;
+        }
+        .mobile-nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #F5F7FA;
+        }
+
+        /* Mobile phone mock */
+        .phone-mock {
+            background: #0E1218;
+            border-radius: 44px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+            max-width: 360px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .phone-mock .screen {
+            background: #0E1218;
+            border-radius: 32px;
+            overflow: hidden;
+            aspect-ratio: 9/19;
+            position: relative;
+        }
+        .phone-mock .notch {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 28px;
+            background: #07090C;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .stat-number {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #F5F7FA 0%, rgba(245, 247, 250, 0.6) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Timeline dot */
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #0ECE7C;
+            flex-shrink: 0;
+            margin-top: 6px;
+            box-shadow: 0 0 20px rgba(14, 206, 124, 0.3);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(14, 206, 124, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* Pricing card */
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 28px;
+            padding: 32px 28px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+        }
+        .pricing-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(14, 206, 124, 0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+        .pricing-card.popular {
+            border-color: rgba(14, 206, 124, 0.3);
+            background: rgba(14, 206, 124, 0.04);
+        }
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Mobile prototype screens */
+        .prototype-screen {
+            display: none;
+            animation: fadeSlide 0.4s ease;
+        }
+        .prototype-screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .prototype-tab {
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .prototype-tab.active {
+            background: rgba(14, 206, 124, 0.15);
+            color: #0ECE7C;
+        }
+        .prototype-tab:hover {
+            color: #F5F7FA;
+        }
+
+        .tx-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .tx-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .pricing-card .price {
+                font-size: 2.2rem;
+            }
+            .phone-mock {
+                max-width: 300px;
+                padding: 8px;
+                border-radius: 36px;
+            }
+            .phone-mock .screen {
+                border-radius: 28px;
+            }
+            .phone-mock .notch {
+                width: 90px;
+                height: 22px;
+                top: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .pricing-card {
+                padding: 24px 18px;
+            }
+            .phone-mock {
+                max-width: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== NAVIGATION ====== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-4" style="background: rgba(7,9,12,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.04);">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-xl font-bold tracking-tight">
+                <span style="color:#0ECE7C;">◆</span>
+                <span>Gloyal</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#wallet" class="nav-link">Consumer Wallet</a>
+                <a href="#merchant" class="nav-link">Merchant OS</a>
+                <a href="#data" class="nav-link">Data Engine</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#demo" class="nav-link">Demo</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button class="btn-primary hidden sm:inline-flex">Launch Demo</button>
+                <button id="menuToggle" class="md:hidden text-white/60 hover:text-white p-1">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden mt-4 hidden flex-col gap-1 glass rounded-2xl p-4 border border-white/5">
+            <a href="#home" class="mobile-nav-link active">Home</a>
+            <a href="#wallet" class="mobile-nav-link">Consumer Wallet</a>
+            <a href="#merchant" class="mobile-nav-link">Merchant OS</a>
+            <a href="#data" class="mobile-nav-link">Data Engine</a>
+            <a href="#pricing" class="mobile-nav-link">Pricing</a>
+            <a href="#demo" class="mobile-nav-link">Demo</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+            <hr class="border-white/5 my-2" />
+            <button class="btn-primary w-full text-center">Launch Demo</button>
+        </div>
+    </nav>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main>
+
+        <!-- ====== HERO ====== -->
+        <section id="home" class="pt-32 pb-20 px-4 md:px-8 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto text-center relative z-10">
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs font-medium text-white/60 mb-8 border border-white/5">
+                    <span class="w-2 h-2 rounded-full bg-[#0ECE7C]"></span>
+                    Built in Birmingham, UK
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.08] max-w-4xl mx-auto">
+                    The Loyalty Network for
+                    <span class="gradient-text">Local Economies</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-white/60 max-w-2xl mx-auto mt-6 leading-relaxed">
+                    Earn rewards automatically. Spend them anywhere. Help local businesses grow.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+                    <button class="btn-primary text-base px-8 py-3.5">Launch Interactive Demo →</button>
+                    <button class="btn-secondary text-base px-8 py-3.5">Book Merchant Demo</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto mt-16">
+                    <div>
+                        <div class="stat-number">23</div>
+                        <div class="text-sm text-white/40 mt-1">Features</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">3</div>
+                        <div class="text-sm text-white/40 mt-1">Products</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">1</div>
+                        <div class="text-sm text-white/40 mt-1">Shared Network</div>
+                    </div>
+                </div>
+
+                <!-- Decorative glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#0ECE7C] opacity-[0.04] blur-[120px] pointer-events-none"></div>
+            </div>
+        </section>
+
+        <!-- ====== PROBLEM ====== -->
+        <section class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">The Problem</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-3">Loyalty is Broken</h2>
+                    <p class="text-white/50 mt-4">Traditional loyalty programs fail consumers, merchants, and communities alike.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="glass-card p-6 flex items-start gap-4">
+                        <span class="text-2xl">⏳</span>
+                        <div><h4 class="font-semibold">Points expire</h4><p class="text-sm text-white/40 mt-1">Earned value vanishes before it can be used.</p></div>
+                    </div>
+                    <div class="glass-card p-6 flex items-start gap-4">
+                        <span class="text-2xl">🧠</span>
+                        <div><h4 class="font-semibold">Customers forget</h4><p class="text-sm text-white/40 mt-1">Out of sight, out of mind — rewards go unclaimed.</p></div>
+                    </div>
+                    <div class="glass-card p-6 flex items-start gap-4">
+                        <span class="text-2xl">🏪</span>
+                        <div><h4 class="font-semibold">Isolated schemes</h4><p class="text-sm text-white/40 mt-1">Each business runs its own siloed program.</p></div>
+                    </div>
+                    <div class="glass-card p-6 flex items-start gap-4">
+                        <span class="text-2xl">📊</span>
+                        <div><h4 class="font-semibold">No customer intelligence</h4><p class="text-sm text-white/40 mt-1">Merchants can't see who their best customers are.</p></div>
+                    </div>
+                    <div class="glass-card p-6 flex items-start gap-4">
+                        <span class="text-2xl">🏙️</span>
+                        <div><h4 class="font-semibold">No local visibility</h4><p class="text-sm text-white/40 mt-1">Cities lack data on local economic activity.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== SOLUTION ====== -->
+        <section class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto text-center">
+                <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">The Solution</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-3 max-w-3xl mx-auto">
+                    One Wallet. <span class="gradient-text">Every Merchant.</span>
+                </h2>
+                <p class="text-lg text-white/50 max-w-2xl mx-auto mt-4 leading-relaxed">
+                    Gloyal creates a shared rewards network where consumers earn at one merchant
+                    and redeem across the entire network.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <div class="inline-flex items-center gap-4 glass rounded-full px-6 py-2 border border-white/5 text-sm text-white/60">
+                        <span>🏪 Earn at any merchant</span>
+                        <span class="text-white/20">→</span>
+                        <span>🔄 Redeem anywhere</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PRODUCT 1: CONSUMER WALLET ====== -->
+        <section id="wallet" class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row items-start gap-16">
+                    <div class="lg:w-1/2">
+                        <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Product</span>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2">Consumer Wallet</h2>
+                        <p class="text-white/50 text-lg mt-3 leading-relaxed">
+                            A universal rewards wallet designed for modern local commerce.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-8">
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">⚡</span> Passive earn</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🌐</span> Global network</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">♾️</span> Points never expire</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🗺️</span> Discovery map</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">⭐</span> Review-to-earn</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🎯</span> Gamified check-ins</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🔢</span> Redemption codes</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">📋</span> Spending history</div>
+                        </div>
+
+                        <button class="btn-primary mt-10">Try Consumer Wallet</button>
+                    </div>
+
+                    <!-- Phone Mock -->
+                    <div class="lg:w-1/2 flex justify-center">
+                        <div class="phone-mock w-full max-w-[340px]">
+                            <div class="screen">
+                                <div class="notch"></div>
+                                <!-- Wallet UI -->
+                                <div class="p-5 pt-10 h-full flex flex-col" style="background: #0E1218;">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="text-xs font-medium text-white/40">Gloyal Wallet</span>
+                                        <span class="text-xs text-[#0ECE7C] font-medium">● Live</span>
+                                    </div>
+                                    <div class="text-center py-3">
+                                        <div class="text-3xl font-bold tracking-tight">1,247 <span class="text-base font-medium text-white/40">GLP</span></div>
+                                        <div class="text-xs text-white/30 mt-1">≈ £12.47</div>
+                                    </div>
+                                    <div class="flex gap-2 justify-center mb-4">
+                                        <span class="text-xs px-3 py-1 rounded-full bg-[#0ECE7C]/10 text-[#0ECE7C] border border-[#0ECE7C]/10">Earn</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/40 border border-white/5">Send</span>
+                                        <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/40 border border-white/5">Redeem</span>
+                                    </div>
+                                    <div class="flex-1 overflow-auto">
+                                        <div class="text-xs font-medium text-white/30 mb-2">Recent Activity</div>
+                                        <div class="tx-item"><span class="w-8 h-8 rounded-full bg-[#0ECE7C]/10 flex items-center justify-center text-sm">☕</span><div class="flex-1"><div class="text-sm font-medium">Café Central</div><div class="text-xs text-white/30">Today, 2:34 PM</div></div><span class="text-sm text-[#0ECE7C] font-medium">+24 GLP</span></div>
+                                        <div class="tx-item"><span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-sm">🍽️</span><div class="flex-1"><div class="text-sm font-medium">The Oyster Club</div><div class="text-xs text-white/30">Yesterday, 7:12 PM</div></div><span class="text-sm text-[#0ECE7C] font-medium">+67 GLP</span></div>
+                                        <div class="tx-item"><span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-sm">🛒</span><div class="flex-1"><div class="text-sm font-medium">Birmingham Market</div><div class="text-xs text-white/30">2 days ago</div></div><span class="text-sm text-[#0ECE7C] font-medium">+12 GLP</span></div>
+                                        <div class="tx-item"><span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-sm">📦</span><div class="flex-1"><div class="text-sm font-medium">Redeemed — The Oyster Club</div><div class="text-xs text-white/30">3 days ago</div></div><span class="text-sm text-amber-400/70 font-medium">-45 GLP</span></div>
+                                    </div>
+                                    <div class="flex justify-around pt-3 border-t border-white/5 mt-2">
+                                        <span class="text-xs text-white/20">🏠 Home</span>
+                                        <span class="text-xs text-[#0ECE7C]">📷 Scan</span>
+                                        <span class="text-xs text-white/20">🗺️ Nearby</span>
+                                        <span class="text-xs text-white/20">🔔 Alerts</span>
+                                        <span class="text-xs text-white/20">🔄 Redeem</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PRODUCT 2: MERCHANT OS ====== -->
+        <section id="merchant" class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row-reverse items-start gap-16">
+                    <div class="lg:w-1/2">
+                        <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Product</span>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2">Merchant OS</h2>
+                        <p class="text-white/50 text-lg mt-3 leading-relaxed">
+                            The operating system for customer retention.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-8">
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">💳</span> POS terminal</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🔌</span> Square integration</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🍞</span> Toast integration</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🍀</span> Clover integration</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🧠</span> AI insight engine</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">📈</span> Revenue dashboard</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">👥</span> Customer ledger</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">⚠️</span> Churn alerts</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">🎯</span> Targeted offers</div>
+                            <div class="flex items-center gap-3 text-sm text-white/70"><span class="feature-icon">✅</span> Redemption verification</div>
+                        </div>
+
+                        <button class="btn-primary mt-10">Explore Merchant OS</button>
+                    </div>
+
+                    <!-- Phone Mock -->
+                    <div class="lg:w-1/2 flex justify-center">
+                        <div class="phone-mock w-full max-w-[340px]">
+                            <div class="screen">
+                                <div class="notch"></div>
+                                <!-- Merchant UI -->
+                                <div class="p-5 pt-10 h-full flex flex-col" style="background: #0E1218;">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-xs font-medium text-white/40">Merchant Dashboard</span>
+                                        <span class="text-xs text-[#0ECE7C] font-medium">● Live</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2 mb-3">
+                                        <div class="glass p-2 rounded-xl text-center"><div class="text-sm font-bold">£2,840</div><div class="text-[9px] text-white/30">Revenue (7d)</div></div>
+                                        <div class="glass p-2 rounded-xl text-center"><div class="text-sm font-bold">184</div><div class="text-[9px] text-white/30">Customers</div></div>
+                                        <div class="glass p-2 rounded-xl text-center"><div class="text-sm font-bold">67%</div><div class="text-[9px] text-white/30">Retention</div></div>
+                                        <div class="glass p-2 rounded-xl text-center"><div class="text-sm font-bold">4.8</div><div class="text-[9px] text-white/30">Avg. Rating</div></div>
+                                    </div>
+                                    <div class="glass p-3 rounded-xl mb-3 border border-[#0ECE7C]/10">
+                                        <div class="flex justify-between items-center"><span class="text-xs font-medium text-white/60">AI Insight</span><span class="text-[9px] text-[#0ECE7C]">● Active</span></div>
+                                        <p class="text-xs text-white/70 mt-1">Your top 10% of customers drive 42% of revenue. Target them with a loyalty offer.</p>
+                                    </div>
+                                    <div class="flex-1 overflow-auto">
+                                        <div class="text-xs font-medium text-white/30 mb-1">Recent Customers</div>
+                                        <div class="tx-item"><span class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-xs">JD</span><div class="flex-1"><div class="text-xs font-medium">James D.</div><div class="text-[10px] text-white/30">4 visits · £247 spent</div></div><span class="text-[10px] text-amber-400/60">⚠️ At-risk</span></div>
+                                        <div class="tx-item"><span class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-xs">SM</span><div class="flex-1"><div class="text-xs font-medium">Sarah M.</div><div class="text-[10px] text-white/30">12 visits · £892 spent</div></div><span class="text-[10px] text-[#0ECE7C]">⭐ Loyal</span></div>
+                                        <div class="tx-item"><span class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-xs">AR</span><div class="flex-1"><div class="text-xs font-medium">Alex R.</div><div class="text-[10px] text-white/30">2 visits · £63 spent</div></div><span class="text-[10px] text-white/30">New</span></div>
+                                    </div>
+                                    <div class="flex justify-around pt-2 border-t border-white/5 mt-1">
+                                        <span class="text-[10px] text-[#0ECE7C]">📊 Dashboard</span>
+                                        <span class="text-[10px] text-white/20">🔔 Push</span>
+                                        <span class="text-[10px] text-white/20">👥 Customers</span>
+                                        <span class="text-[10px] text-white/20">📋 Plans</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PRODUCT 3: DATA INTELLIGENCE ====== -->
+        <section id="data" class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Product</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Data Intelligence Engine</h2>
+                    <p class="text-white/50 text-lg mt-3 leading-relaxed">
+                        Turn local commerce activity into actionable intelligence.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6">
+                        <div class="flex items-center gap-3 mb-4"><span class="text-2xl">🔥</span><h4 class="font-semibold">Foot Traffic Heatmaps</h4></div>
+                        <div class="h-32 rounded-xl bg-gradient-to-r from-[#0ECE7C]/10 via-[#0ECE7C]/20 to-[#0ECE7C]/5 flex items-center justify-center text-white/20 text-sm">Heatmap visualization</div>
+                        <p class="text-sm text-white/40 mt-3">See where customers gather, when they visit, and how long they stay.</p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <div class="flex items-center gap-3 mb-4"><span class="text-2xl">🗺️</span><h4 class="font-semibold">Journey Mapping</h4></div>
+                        <div class="h-32 rounded-xl bg-gradient-to-l from-[#0ECE7C]/10 via-[#0ECE7C]/20 to-[#0ECE7C]/5 flex items-center justify-center text-white/20 text-sm">Journey flow diagram</div>
+                        <p class="text-sm text-white/40 mt-3">Understand the complete customer journey across multiple merchants.</p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <div class="flex items-center gap-3 mb-4"><span class="text-2xl">📊</span><h4 class="font-semibold">Merchant Performance</h4></div>
+                        <div class="h-32 rounded-xl bg-gradient-to-r from-amber-500/5 via-amber-500/10 to-amber-500/5 flex items-center justify-center text-white/20 text-sm">Benchmarking dashboard</div>
+                        <p class="text-sm text-white/40 mt-3">Compare performance against peers with anonymized sector benchmarks.</p>
+                    </div>
+                    <div class="glass-card p-6">
+                        <div class="flex items-center gap-3 mb-4"><span class="text-2xl">📄</span><h4 class="font-semibold">Intelligence Reports</h4></div>
+                        <div class="h-32 rounded-xl bg-gradient-to-l from-blue-500/5 via-blue-500/10 to-blue-500/5 flex items-center justify-center text-white/20 text-sm">Report preview</div>
+                        <p class="text-sm text-white/40 mt-3">Sector-level insights, churn prediction, and preference profiling.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button class="btn-secondary">View Data Engine →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== ADMIN PORTAL SNEAK PEAK ====== -->
+        <section class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Admin</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Enterprise Dashboard</h2>
+                    <p class="text-white/50 text-lg mt-3">One view of the entire Gloyal network.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="glass-card p-5 text-center"><div class="text-2xl font-bold">47</div><div class="text-sm text-white/40">Active Vendors</div></div>
+                    <div class="glass-card p-5 text-center"><div class="text-2xl font-bold">3,812</div><div class="text-sm text-white/40">Consumers</div></div>
+                    <div class="glass-card p-5 text-center"><div class="text-2xl font-bold text-[#0ECE7C]">£4,120</div><div class="text-sm text-white/40">SaaS Revenue</div></div>
+                    <div class="glass-card p-5 text-center"><div class="text-2xl font-bold text-[#0ECE7C]">£2,200</div><div class="text-sm text-white/40">Float Revenue</div></div>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex flex-wrap gap-4 justify-between items-center">
+                        <span class="text-sm font-medium">Vendor List</span>
+                        <span class="text-sm font-medium">Transaction Volume</span>
+                        <span class="text-sm font-medium">GLP Float Ledger</span>
+                        <span class="text-sm font-medium text-[#0ECE7C]">Data Intelligence Reports</span>
+                    </div>
+                    <hr class="border-white/5 my-4" />
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-white/5"><span class="text-sm">Foot Traffic Report</span><span class="text-sm font-medium text-[#0ECE7C]">£12,000</span></div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-white/5"><span class="text-sm">Journey Mapping Report</span><span class="text-sm font-medium text-[#0ECE7C]">£8,000</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PRICING ====== -->
+        <section id="pricing" class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Pricing</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Simple, Transparent Pricing</h2>
+                    <p class="text-white/50 text-lg mt-3">Start free, scale as you grow.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Free -->
+                    <div class="pricing-card">
+                        <div class="text-sm font-medium text-white/40">Free Trial</div>
+                        <div class="price mt-2">£0 <span>/ month</span></div>
+                        <ul class="mt-6 space-y-3 text-sm text-white/60">
+                            <li class="flex items-center gap-2">✓ 1 Month</li>
+                            <li class="flex items-center gap-2">✓ Up to 50 customers</li>
+                            <li class="flex items-center gap-2">✓ No credit card required</li>
+                        </ul>
+                        <button class="btn-secondary w-full mt-8 text-center">Start Free Trial</button>
+                    </div>
+
+                    <!-- Basic -->
+                    <div class="pricing-card popular border-[#0ECE7C]/20">
+                        <div class="text-sm font-medium text-[#0ECE7C]">Most Popular</div>
+                        <div class="price mt-2">£29 <span>/ month</span></div>
+                        <ul class="mt-6 space-y-3 text-sm text-white/60">
+                            <li class="flex items-center gap-2">✓ Unlimited customers</li>
+                            <li class="flex items-center gap-2">✓ Push notifications</li>
+                            <li class="flex items-center gap-2">✓ Merchant dashboard</li>
+                            <li class="flex items-center gap-2">✓ Basic analytics</li>
+                        </ul>
+                        <button class="btn-primary w-full mt-8 text-center">Start Basic</button>
+                    </div>
+
+                    <!-- Pro -->
+                    <div class="pricing-card">
+                        <div class="text-sm font-medium text-white/40">Pro</div>
+                        <div class="price mt-2">£79 <span>/ month</span></div>
+                        <ul class="mt-6 space-y-3 text-sm text-white/60">
+                            <li class="flex items-center gap-2">✓ AI insights</li>
+                            <li class="flex items-center gap-2">✓ Churn alerts</li>
+                            <li class="flex items-center gap-2">✓ SKU analytics</li>
+                            <li class="flex items-center gap-2">✓ Advanced reporting</li>
+                        </ul>
+                        <button class="btn-secondary w-full mt-8 text-center">Start Pro</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== BUSINESS MODEL ====== -->
+        <section class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Business Model</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Sustainable Revenue Streams</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+                    <div class="glass-card p-6"><span class="text-3xl block mb-2">💳</span><h4 class="font-semibold">SaaS Subscriptions</h4><p class="text-sm text-white/40 mt-1">Recurring revenue from merchants</p></div>
+                    <div class="glass-card p-6"><span class="text-3xl block mb-2">📊</span><h4 class="font-semibold">Data Reports</h4><p class="text-sm text-white/40 mt-1">Intelligence products for cities &amp; brands</p></div>
+                    <div class="glass-card p-6"><span class="text-3xl block mb-2">📱</span><h4 class="font-semibold">Advertising Network</h4><p class="text-sm text-white/40 mt-1">Targeted offers within the wallet</p></div>
+                    <div class="glass-card p-6"><span class="text-3xl block mb-2">🧠</span><h4 class="font-semibold">Commerce Intelligence</h4><p class="text-sm text-white/40 mt-1">SKU-level insights &amp; benchmarking</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== BIRMINGHAM FOCUS ====== -->
+        <section class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs font-medium text-white/60 border border-white/5 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#0ECE7C]"></span>
+                    Built in Birmingham
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold max-w-2xl mx-auto">
+                    Starting with <span class="gradient-text">Birmingham</span>
+                </h2>
+                <p class="text-lg text-white/50 max-w-2xl mx-auto mt-4 leading-relaxed">
+                    We are starting with independent businesses in Birmingham and building
+                    the infrastructure for local commerce networks across the UK.
+                </p>
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <span class="px-4 py-2 glass rounded-full text-sm border border-white/5 text-white/60">🏙️ 200+ local merchants</span>
+                    <span class="px-4 py-2 glass rounded-full text-sm border border-white/5 text-white/60">🪙 3,800+ active consumers</span>
+                    <span class="px-4 py-2 glass rounded-full text-sm border border-white/5 text-white/60">📍 Birmingham, UK</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== DEMO / INTERACTIVE PROTOTYPE ====== -->
+        <section id="demo" class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Interactive Demo</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Clickable Prototype</h2>
+                    <p class="text-white/50 text-lg mt-3">Experience Gloyal across Consumer, Merchant, and Admin views.</p>
+                </div>
+
+                <!-- Prototype Tabs -->
+                <div class="flex justify-center gap-2 flex-wrap mb-8">
+                    <button class="prototype-tab active" data-target="consumer">👤 Consumer Wallet</button>
+                    <button class="prototype-tab" data-target="merchant-proto">🏪 Merchant OS</button>
+                    <button class="prototype-tab" data-target="admin">📊 Admin Portal</button>
+                </div>
+
+                <!-- Consumer Prototype -->
+                <div id="consumer" class="prototype-screen active">
+                    <div class="grid md:grid-cols-5 gap-4 items-start">
+                        <div class="md:col-span-2">
+                            <div class="phone-mock max-w-[300px] mx-auto">
+                                <div class="screen">
+                                    <div class="notch"></div>
+                                    <div class="p-4 pt-10 h-full flex flex-col" style="background:#0E1218;">
+                                        <div class="flex justify-between items-center mb-2"><span class="text-xs font-medium text-white/40">Gloyal Wallet</span><span class="text-xs text-[#0ECE7C] font-medium">● Live</span></div>
+                                        <div class="text-center py-2"><div class="text-2xl font-bold tracking-tight">1,247 <span class="text-sm font-medium text-white/40">GLP</span></div><div class="text-[10px] text-white/30">≈ £12.47</div></div>
+                                        <div class="flex gap-1 justify-center mb-3"><span class="text-[10px] px-3 py-1 rounded-full bg-[#0ECE7C]/10 text-[#0ECE7C] border border-[#0ECE7C]/10">Earn</span><span class="text-[10px] px-3 py-1 rounded-full bg-white/5 text-white/40 border border-white/5">Send</span><span class="text-[10px] px-3 py-1 rounded-full bg-white/5 text-white/40 border border-white/5">Redeem</span></div>
+                                        <div class="flex-1 overflow-auto">
+                                            <div class="text-[10px] font-medium text-white/30 mb-1">Recent Activity</div>
+                                            <div class="tx-item"><span class="w-6 h-6 rounded-full bg-[#0ECE7C]/10 flex items-center justify-center text-xs">☕</span><div class="flex-1"><div class="text-xs font-medium">Café Central</div><div class="text-[9px] text-white/30">Today, 2:34 PM</div></div><span class="text-xs text-[#0ECE7C] font-medium">+24</span></div>
+                                            <div class="tx-item"><span class="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center text-xs">🍽️</span><div class="flex-1"><div class="text-xs font-medium">The Oyster Club</div><div class="text-[9px] text-white/30">Yesterday, 7:12 PM</div></div><span class="text-xs text-[#0ECE7C] font-medium">+67</span></div>
+                                            <div class="tx-item"><span class="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center text-xs">📦</span><div class="flex-1"><div class="text-xs font-medium">Redeemed — The Oyster Club</div><div class="text-[9px] text-white/30">3 days ago</div></div><span class="text-xs text-amber-400/70 font-medium">-45</span></div>
+                                        </div>
+                                        <div class="flex justify-around pt-2 border-t border-white/5 mt-1"><span class="text-[9px] text-[#0ECE7C]">🏠 Home</span><span class="text-[9px] text-white/20">📷 Scan</span><span class="text-[9px] text-white/20">🗺️ Nearby</span><span class="text-[9px] text-white/20">🔔 Alerts</span><span class="text-[9px] text-white/20">🔄 Redeem</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:col-span-3 space-y-4">
+                            <div class="glass-card p-5"><h4 class="font-semibold">📷 Scan — Live QR Simulation</h4><div class="mt-2 h-24 rounded-xl bg-white/5 flex items-center justify-center border border-white/5 border-dashed"><span class="text-white/20 text-sm">QR scanner active…</span></div></div>
+                            <div class="glass-card p-5"><h4 class="font-semibold">🗺️ Nearby — Map View</h4><div class="mt-2 h-24 rounded-xl bg-white/5 flex items-center justify-center border border-white/5 border-dashed"><span class="text-white/20 text-sm">📍 8 merchants nearby</span></div></div>
+                            <div class="glass-card p-5"><h4 class="font-semibold">🔄 Redeem — 6-Character Code</h4><div class="mt-2 flex items-center gap-4"><span class="text-2xl font-mono tracking-widest text-[#0ECE7C]">G9X-4K2</span><span class="text-xs text-white/30">⏱️ 02:47</span></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Merchant Prototype -->
+                <div id="merchant-proto" class="prototype-screen">
+                    <div class="grid md:grid-cols-5 gap-4 items-start">
+                        <div class="md:col-span-2">
+                            <div class="phone-mock max-w-[300px] mx-auto">
+                                <div class="screen">
+                                    <div class="notch"></div>
+                                    <div class="p-4 pt-10 h-full flex flex-col" style="background:#0E1218;">
+                                        <div class="flex justify-between items-center mb-2"><span class="text-xs font-medium text-white/40">Merchant Dashboard</span><span class="text-xs text-[#0ECE7C] font-medium">● Live</span></div>
+                                        <div class="grid grid-cols-2 gap-1.5 mb-2"><div class="glass p-1.5 rounded-xl text-center"><div class="text-xs font-bold">£2,840</div><div class="text-[8px] text-white/30">Revenue (7d)</div></div><div class="glass p-1.5 rounded-xl text-center"><div class="text-xs font-bold">184</div><div class="text-[8px] text-white/30">Customers</div></div></div>
+                                        <div class="glass p-2 rounded-xl mb-2 border border-[#0ECE7C]/10"><div class="flex justify-between items-center"><span class="text-[10px] font-medium text-white/60">AI Insight</span><span class="text-[8px] text-[#0ECE7C]">● Active</span></div><p class="text-[10px] text-white/70 mt-0.5">Top 10% drive 42% of revenue.</p></div>
+                                        <div class="flex-1 overflow-auto"><div class="text-[10px] font-medium text-white/30 mb-0.5">Recent Customers</div><div class="tx-item"><span class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center text-[8px]">JD</span><div class="flex-1"><div class="text-[10px] font-medium">James D.</div><div class="text-[8px] text-white/30">4 visits</div></div><span class="text-[8px] text-amber-400/60">⚠️</span></div><div class="tx-item"><span class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center text-[8px]">SM</span><div class="flex-1"><div class="text-[10px] font-medium">Sarah M.</div><div class="text-[8px] text-white/30">12 visits</div></div><span class="text-[8px] text-[#0ECE7C]">⭐</span></div></div>
+                                        <div class="flex justify-around pt-2 border-t border-white/5 mt-1"><span class="text-[9px] text-[#0ECE7C]">📊 Dashboard</span><span class="text-[9px] text-white/20">🔔 Push</span><span class="text-[9px] text-white/20">👥 Customers</span><span class="text-[9px] text-white/20">📋 Plans</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:col-span-3 space-y-4">
+                            <div class="glass-card p-5"><h4 class="font-semibold">🔔 Push Notifications</h4><div class="mt-2 flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full bg-white/5 text-xs text-white/40 border border-white/5">All customers</span><span class="px-3 py-1 rounded-full bg-[#0ECE7C]/10 text-xs text-[#0ECE7C] border border-[#0ECE7C]/10">Loyal</span><span class="px-3 py-1 rounded-full bg-white/5 text-xs text-white/40 border border-white/5">At-risk</span></div></div>
+                            <div class="glass-card p-5"><h4 class="font-semibold">📋 Plans</h4><div class="mt-2 flex gap-4 text-sm"><span>Free Trial</span><span class="text-[#0ECE7C]">Basic £29/mo</span><span>Pro £79/mo</span></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Prototype -->
+                <div id="admin" class="prototype-screen">
+                    <div class="glass-card p-6 max-w-4xl mx-auto">
+                        <div class="flex flex-wrap gap-4 justify-between items-center mb-4">
+                            <h4 class="font-semibold">📊 Admin Dashboard</h4>
+                            <span class="text-xs text-[#0ECE7C]">● Live</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                            <div class="text-center"><div class="text-xl font-bold">47</div><div class="text-xs text-white/40">Vendors</div></div>
+                            <div class="text-center"><div class="text-xl font-bold">3,812</div><div class="text-xs text-white/40">Consumers</div></div>
+                            <div class="text-center"><div class="text-xl font-bold text-[#0ECE7C]">£4,120</div><div class="text-xs text-white/40">SaaS Revenue</div></div>
+                            <div class="text-center"><div class="text-xl font-bold text-[#0ECE7C]">£2,200</div><div class="text-xs text-white/40">Float Revenue</div></div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div class="p-3 rounded-xl bg-white/5 flex justify-between"><span class="text-sm">Foot Traffic Report</span><span class="text-sm text-[#0ECE7C] font-medium">£12,000</span></div>
+                            <div class="p-3 rounded-xl bg-white/5 flex justify-between"><span class="text-sm">Journey Mapping Report</span><span class="text-sm text-[#0ECE7C] font-medium">£8,000</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-white/20 mt-8">Click the tabs above to switch between prototypes.</p>
+            </div>
+        </section>
+
+        <!-- ====== CONTACT ====== -->
+        <section id="contact" class="py-20 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="text-sm font-medium text-[#0ECE7C] tracking-wider uppercase">Contact</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Let's Build Together</h2>
+                <p class="text-white/50 text-lg mt-3">Get in touch with the Gloyal team.</p>
+
+                <div class="glass-card p-8 mt-8 text-left">
+                    <form class="space-y-5">
+                        <div><label class="text-sm font-medium text-white/60 block mb-1">Full Name</label><input type="text" placeholder="Your name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-[#0ECE7C]/40 transition" /></div>
+                        <div><label class="text-sm font-medium text-white/60 block mb-1">Email</label><input type="email" placeholder="you@example.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-[#0ECE7C]/40 transition" /></div>
+                        <div><label class="text-sm font-medium text-white/60 block mb-1">Message</label><textarea rows="4" placeholder="Tell us about your business…" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-[#0ECE7C]/40 transition resize-none"></textarea></div>
+                        <button type="submit" class="btn-primary w-full">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="mt-6 text-sm text-white/30">
+                    <span>📍 Birmingham, United Kingdom</span>
+                    <span class="mx-3">·</span>
+                    <span>✉️ hello@gloyal.co</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== FOOTER ====== -->
+        <footer class="py-12 px-4 md:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-2 text-sm font-bold tracking-tight">
+                    <span style="color:#0ECE7C;">◆</span>
+                    <span>Gloyal</span>
+                    <span class="text-white/20 text-xs font-normal ml-2">© 2026</span>
+                </div>
+                <div class="flex gap-6 text-sm text-white/30">
+                    <a href="#" class="hover:text-white/60 transition">Privacy</a>
+                    <a href="#" class="hover:text-white/60 transition">Terms</a>
+                    <a href="#" class="hover:text-white/60 transition">Status</a>
+                </div>
+                <div class="text-xs text-white/20">Built with ❤️ in Birmingham</div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Prototype tabs
+        document.querySelectorAll('.prototype-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const target = this.dataset.target;
+                // Remove active from all tabs
+                document.querySelectorAll('.prototype-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // Hide all screens
+                document.querySelectorAll('.prototype-screen').forEach(s => s.classList.remove('active'));
+                // Show target
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Nav link active state on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        console.log('🚀 Gloyal — The Loyalty Network for Local Economies');
+        console.log('📍 Built in Birmingham, UK');
+        console.log('✨ www.gloyal.co');
+    </script>
+
+</body>
+</html>
